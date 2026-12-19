@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apinbox"
+version = "0.1.0"
+description = "Turn an accounts-payable mailbox export (.eml) into a checked invoice queue: classification, field extraction, vendor and fraud checks, duplicates."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Nikhil Bhatt"}]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=7", "pypdf>=4"]
+
+[project.scripts]
+apinbox = "apinbox.cli:main"
+
+[tool.setuptools]
+packages = ["apinbox"]
